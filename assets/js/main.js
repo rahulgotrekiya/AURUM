@@ -480,8 +480,81 @@ function createProductCard(product) {
   `;
 }
 
+// ---- Touch Device Detection ----
+function initTouchDetection() {
+  let touchDetected = false;
+  let mouseDetected = false;
+
+  function onFirstTouch() {
+    if (!touchDetected) {
+      touchDetected = true;
+      document.body.classList.add('touch-device');
+      document.body.classList.remove('mouse-device');
+    }
+  }
+
+  function onMouseMove(e) {
+    // Only flag mouse if it's a real mouse (not touch-simulated)
+    if (e.sourceCapabilities && e.sourceCapabilities.firesTouchEvents) return;
+    if (!mouseDetected && !touchDetected) {
+      mouseDetected = true;
+      document.body.classList.add('mouse-device');
+    }
+  }
+
+  window.addEventListener('touchstart', onFirstTouch, { passive: true, once: true });
+  window.addEventListener('mousemove', onMouseMove, { passive: true });
+}
+
+// ---- Swipe Gesture Utility ----
+function detectSwipe(element, callback, options = {}) {
+  const threshold = options.threshold || 50;
+  let startX = 0, startY = 0, startTime = 0;
+
+  element.addEventListener('touchstart', (e) => {
+    const touch = e.touches[0];
+    startX = touch.clientX;
+    startY = touch.clientY;
+    startTime = Date.now();
+  }, { passive: true });
+
+  element.addEventListener('touchend', (e) => {
+    if (!startTime) return;
+    const touch = e.changedTouches[0];
+    const dx = touch.clientX - startX;
+    const dy = touch.clientY - startY;
+    const elapsed = Date.now() - startTime;
+
+    // Must be fast enough to be a swipe (< 500ms)
+    if (elapsed > 500) return;
+
+    const absDx = Math.abs(dx);
+    const absDy = Math.abs(dy);
+
+    if (absDx < threshold && absDy < threshold) return;
+
+    let direction;
+    if (absDx > absDy) {
+      direction = dx > 0 ? 'right' : 'left';
+    } else {
+      direction = dy > 0 ? 'down' : 'up';
+    }
+
+    callback({
+      direction,
+      distance: Math.max(absDx, absDy),
+      dx,
+      dy,
+      elapsed
+    });
+
+    startTime = 0;
+  }, { passive: true });
+}
+
 // ---- Init on DOM Ready ----
 document.addEventListener('DOMContentLoaded', () => {
+  initTouchDetection();
   initMobileNav();
   initNavbarScroll();
   initSmoothScroll();
