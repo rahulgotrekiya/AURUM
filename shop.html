@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AURUM — Shop our curated collection of handcrafted gold jewelry. Filter by category, metal type, price, and weight.">
+  <title>Shop Collection — AURUM</title>
+  <link rel="stylesheet" href="assets/css/global.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <style>
+    .shop-layout {
+      display: flex;
+      gap: var(--space-2xl);
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: calc(var(--nav-height) + var(--space-3xl)) var(--space-xl) var(--space-5xl);
+    }
+    .shop-content { flex: 1; min-width: 0; }
+    .shop-hero {
+      text-align: center;
+      padding: calc(var(--nav-height) + var(--space-3xl)) var(--space-xl) var(--space-2xl);
+      background: var(--color-bg-warm);
+      margin-bottom: 0;
+    }
+    .shop-hero__title {
+      font-family: var(--font-heading);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: var(--weight-light);
+      margin-bottom: var(--space-md);
+    }
+    .shop-hero__desc {
+      color: var(--color-text-muted);
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    #shop-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-xl);
+    }
+    @media (max-width: 1200px) {
+      #shop-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 1024px) {
+      .shop-layout { padding-top: calc(var(--nav-height) + var(--space-xl)); }
+    }
+    @media (max-width: 768px) {
+      #shop-grid { grid-template-columns: 1fr; max-width: 400px; margin: 0 auto; }
+      .shop-layout { padding: var(--space-lg); padding-top: var(--space-lg); }
+    }
+  </style>
+</head>
+<body class="page-transition">
+  <!-- Navbar -->
+  <nav class="navbar navbar--solid" id="navbar">
+    <div class="navbar__inner">
+      <a href="index.html" class="navbar__brand">AURUM</a>
+      <div class="navbar__nav">
+        <a href="index.html" class="navbar__link">Home</a>
+        <a href="shop.html" class="navbar__link navbar__link--active">Shop</a>
+        <a href="shop.html?cat=rings" class="navbar__link">Rings</a>
+        <a href="shop.html?cat=necklaces" class="navbar__link">Necklaces</a>
+        <a href="shop.html?cat=bangles" class="navbar__link">Bangles</a>
+      </div>
+      <div class="navbar__actions">
+        <a href="shop.html" class="navbar__icon-btn" aria-label="Search">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <a href="cart.html" class="navbar__icon-btn" aria-label="Cart">
+          <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+          <span class="navbar__cart-count" style="display:none;">0</span>
+        </a>
+        <div class="hamburger" id="hamburger" aria-label="Menu">
+          <span class="hamburger__line"></span>
+          <span class="hamburger__line"></span>
+          <span class="hamburger__line"></span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer__overlay" id="drawer-overlay"></div>
+  <div class="mobile-drawer" id="mobile-drawer">
+    <nav class="mobile-drawer__nav">
+      <a href="index.html" class="mobile-drawer__link">Home</a>
+      <a href="shop.html" class="mobile-drawer__link">Shop All</a>
+      <a href="shop.html?cat=rings" class="mobile-drawer__link">Rings</a>
+      <a href="shop.html?cat=necklaces" class="mobile-drawer__link">Necklaces</a>
+      <a href="shop.html?cat=bangles" class="mobile-drawer__link">Bangles</a>
+      <a href="shop.html?cat=earrings" class="mobile-drawer__link">Earrings</a>
+      <a href="cart.html" class="mobile-drawer__link">Cart</a>
+    </nav>
+  </div>
+
+  <!-- Filter overlay (mobile) -->
+  <div class="mobile-drawer__overlay" id="filter-overlay"></div>
+
+  <!-- Shop Hero -->
+  <div class="shop-hero">
+    <h1 class="shop-hero__title">The Collection</h1>
+    <p class="shop-hero__desc">Explore our curated selection of handcrafted gold jewelry, each piece hallmarked and certified.</p>
+  </div>
+
+  <!-- Shop Layout -->
+  <div class="shop-layout">
+    <!-- Filter Sidebar -->
+    <aside class="filter-sidebar" id="filter-sidebar">
+      <div class="filter-sidebar__heading">
+        <span>Filters</span>
+        <button class="filter-sidebar__clear" id="clear-filters">Clear All</button>
+      </div>
+
+      <button class="btn btn-sm btn-secondary" id="filter-close" style="display:none; width:100%; margin-bottom:1rem;">Close Filters</button>
+
+      <!-- Category -->
+      <div class="filter-group">
+        <div class="filter-group__title">
+          Category
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="filter-group__options">
+          <label class="filter-option">
+            <input type="checkbox" data-filter="category" value="Rings"> Rings
+            <span class="filter-option__count">2</span>
+          </label>
+          <label class="filter-option">
+            <input type="checkbox" data-filter="category" value="Necklaces"> Necklaces
+            <span class="filter-option__count">2</span>
+          </label>
+          <label class="filter-option">
+            <input type="checkbox" data-filter="category" value="Bangles"> Bangles
+            <span class="filter-option__count">1</span>
+          </label>
+          <label class="filter-option">
+            <input type="checkbox" data-filter="category" value="Earrings"> Earrings
+            <span class="filter-option__count">2</span>
+          </label>
+          <label class="filter-option">
+            <input type="checkbox" data-filter="category" value="Chains"> Chains
+            <span class="filter-option__count">1</span>
+          </label>
+          <label class="filter-option">
+            <input type="checkbox" data-filter="category" value="Pendants"> Pendants
+            <span class="filter-option__count">1</span>
+          </label>
+          <label class="filter-option">
+            <input type="checkbox" data-filter="category" value="Bracelets"> Bracelets
+            <span class="filter-option__count">1</span>
+          </label>
+          <label class="filter-option">
+            <input type="checkbox" data-filter="category" value="Nose Pins"> Nose Pins
+            <span class="filter-option__count">1</span>
+          </label>
+          <label class="filter-option">
+            <input type="checkbox" data-filter="category" value="Accessories"> Accessories
+            <span class="filter-option__count">1</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Metal Type -->
+      <div class="filter-group">
+        <div class="filter-group__title">
+          Metal Type
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="filter-group__options">
+          <label class="filter-option">
+            <input type="checkbox" data-filter="metal" value="22K Gold"> 22K Gold
+          </label>
+          <label class="filter-option">
+            <input type="checkbox" data-filter="metal" value="18K Gold"> 18K Gold
+          </label>
+          <label class="filter-option">
+            <input type="checkbox" data-filter="metal" value="18K White Gold"> 18K White Gold
+          </label>
+          <label class="filter-option">
+            <input type="checkbox" data-filter="metal" value="18K Rose Gold"> 18K Rose Gold
+          </label>
+        </div>
+      </div>
+
+      <!-- Price Range -->
+      <div class="filter-group">
+        <div class="filter-group__title">
+          Price Range
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="price-range">
+          <div class="price-range__inputs">
+            <input type="number" class="price-range__input form-input" id="price-min" placeholder="₹ Min" min="0">
+            <span class="price-range__separator">—</span>
+            <input type="number" class="price-range__input form-input" id="price-max" placeholder="₹ Max" min="0">
+          </div>
+        </div>
+      </div>
+
+      <!-- Weight -->
+      <div class="filter-group">
+        <div class="filter-group__title">
+          Weight (grams)
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="price-range">
+          <div class="price-range__inputs">
+            <input type="number" class="price-range__input form-input" id="weight-min" placeholder="Min g" min="0" step="0.1">
+            <span class="price-range__separator">—</span>
+            <input type="number" class="price-range__input form-input" id="weight-max" placeholder="Max g" min="0" step="0.1">
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="shop-content">
+      <!-- Filter toggle (mobile) -->
+      <button class="btn btn-secondary btn-sm filter-toggle" id="filter-toggle">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/></svg>
+        Filters
+      </button>
+
+      <!-- Sort Bar -->
+      <div class="sort-bar">
+        <span class="sort-bar__count" id="product-count">12 products</span>
+        <div class="sort-bar__right">
+          <select class="sort-bar__select" id="shop-sort">
+            <option value="featured">Featured</option>
+            <option value="newest">Newest</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+            <option value="weight-low">Weight: Light First</option>
+            <option value="weight-high">Weight: Heavy First</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="shop-grid">
+        <!-- Populated by shop.js -->
+      </div>
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__brand">AURUM</div>
+          <p class="footer__desc">Crafting timeless gold jewelry since 1947.</p>
+          <div class="footer__newsletter">
+            <input type="email" class="footer__newsletter-input" placeholder="Your email address">
+            <button class="footer__newsletter-btn">Subscribe</button>
+          </div>
+        </div>
+        <div>
+          <h4 class="footer__heading">Shop</h4>
+          <div class="footer__links">
+            <a href="shop.html" class="footer__link">All Jewelry</a>
+            <a href="shop.html?cat=rings" class="footer__link">Rings</a>
+            <a href="shop.html?cat=necklaces" class="footer__link">Necklaces</a>
+            <a href="shop.html?cat=bangles" class="footer__link">Bangles</a>
+          </div>
+        </div>
+        <div>
+          <h4 class="footer__heading">Company</h4>
+          <div class="footer__links">
+            <a href="#" class="footer__link">About AURUM</a>
+            <a href="#" class="footer__link">Certifications</a>
+            <a href="#" class="footer__link">Careers</a>
+          </div>
+        </div>
+        <div>
+          <h4 class="footer__heading">Support</h4>
+          <div class="footer__links">
+            <a href="#" class="footer__link">Contact Us</a>
+            <a href="#" class="footer__link">Shipping & Returns</a>
+            <a href="#" class="footer__link">FAQs</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p class="footer__copy">© 2026 AURUM Fine Jewelry. All rights reserved.</p>
+        <div class="footer__social">
+          <a href="#" class="footer__social-link" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5"/></svg></a>
+          <a href="#" class="footer__social-link" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+          <a href="#" class="footer__social-link" aria-label="Twitter"><svg viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/shop.js"></script>
+  <script>
+    // Show mobile filter close button when on mobile
+    if (window.innerWidth <= 1024) {
+      const closeBtn = document.getElementById('filter-close');
+      if (closeBtn) closeBtn.style.display = 'block';
+    }
+  </script>
+</body>
+</html>
