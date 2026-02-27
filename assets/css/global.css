@@ -582,3 +582,147 @@ h1, h2, h3, h4, h5, h6 {
     font-size: 14px;
   }
 }
+
+/* ============================================
+   TOUCH & MOBILE ENHANCEMENTS
+   ============================================ */
+
+/* Eliminate 300ms tap delay on all interactive elements */
+a,
+button,
+input,
+select,
+textarea,
+label,
+[role="button"],
+.btn,
+.hamburger,
+.product-card__wishlist,
+.filter-group__title,
+.variant-option,
+.gallery__thumb,
+.qty-stepper__btn,
+.checkout-step,
+.payment-method,
+.tab,
+.toast__close,
+.filter-option,
+.admin-sidebar__link,
+.mobile-drawer__link {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Prevent iOS zoom on input focus — all inputs min 16px */
+@media (max-width: 768px) {
+  input,
+  select,
+  textarea {
+    font-size: max(16px, 1rem) !important;
+  }
+}
+
+/* Touch device class — interactive enhancements */
+body.touch-device .product-card__wishlist {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+body.touch-device .product-card__actions {
+  transform: translateY(0);
+}
+
+/* Focus-visible for keyboard accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+.variant-option:focus-visible,
+.gallery__thumb:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+/* Minimum 48px tap targets on mobile */
+@media (max-width: 768px) {
+  .navbar__icon-btn {
+    width: 48px;
+    height: 48px;
+  }
+
+  .hamburger {
+    width: 48px;
+    height: 48px;
+    padding: 10px;
+  }
+
+  .footer__social-link {
+    width: 48px;
+    height: 48px;
+  }
+
+  .gallery__thumb {
+    min-width: 48px;
+    min-height: 48px;
+  }
+
+  .filter-option {
+    min-height: 48px;
+    padding: var(--space-sm) 0;
+  }
+
+  .variant-option {
+    min-height: 44px;
+    min-width: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .payment-method {
+    min-height: 56px;
+  }
+
+  .breadcrumb a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .mobile-drawer__link {
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+  }
+
+  .tab {
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+  }
+}
+
+/* Bottom sheet slide-up animation */
+@keyframes slideUpSheet {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+
+@keyframes slideDownSheet {
+  from { transform: translateY(0); }
+  to   { transform: translateY(100%); }
+}
+
+/* Checkout dots-only on very small screens */
+@media (max-width: 480px) {
+  .checkout-step span:not(.checkout-step__number) {
+    display: none;
+  }
+  .checkout-step {
+    padding: var(--space-sm);
+  }
+  .checkout-step__separator {
+    width: 20px;
+  }
+}
