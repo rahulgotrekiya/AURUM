@@ -11,18 +11,41 @@
     const sidebar = document.querySelector('.admin-sidebar');
     const overlay = document.querySelector('.admin-overlay');
 
+    function closeSidebar() {
+      sidebar.classList.remove('open');
+      if (overlay) overlay.classList.remove('visible');
+    }
+
+    function openSidebar() {
+      sidebar.classList.add('open');
+      if (overlay) overlay.classList.add('visible');
+    }
+
     if (toggle && sidebar) {
       toggle.addEventListener('click', () => {
-        sidebar.classList.toggle('open');
-        if (overlay) overlay.classList.toggle('visible');
+        if (sidebar.classList.contains('open')) closeSidebar();
+        else openSidebar();
       });
     }
 
     if (overlay) {
-      overlay.addEventListener('click', () => {
-        sidebar.classList.remove('open');
-        overlay.classList.remove('visible');
-      });
+      overlay.addEventListener('click', closeSidebar);
+    }
+
+    // Swipe gestures: right to open, left to close
+    if (sidebar && typeof detectSwipe === 'function') {
+      // Swipe left on sidebar to close
+      detectSwipe(sidebar, (swipe) => {
+        if (swipe.direction === 'left') closeSidebar();
+      }, { threshold: 60 });
+
+      // Swipe right on body edge to open
+      const edgeZone = document.createElement('div');
+      edgeZone.style.cssText = 'position:fixed;top:0;left:0;width:20px;height:100%;z-index:299;';
+      document.body.appendChild(edgeZone);
+      detectSwipe(edgeZone, (swipe) => {
+        if (swipe.direction === 'right') openSidebar();
+      }, { threshold: 30 });
     }
   }
 
