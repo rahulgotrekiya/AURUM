@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AURUM Admin — Gold inventory management with purchase tracking and live valuation.">
+  <title>Gold Inventory — AURUM Admin</title>
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar__header">
+        <div class="admin-sidebar__brand">AURUM</div>
+        <div class="admin-sidebar__tag">Admin Panel</div>
+      </div>
+      <nav class="admin-sidebar__nav">
+        <div class="admin-sidebar__section">
+          <div class="admin-sidebar__section-title">Main</div>
+          <a href="index.html" class="admin-sidebar__link">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+            Dashboard
+          </a>
+          <a href="#" class="admin-sidebar__link">
+            <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+            Products
+          </a>
+          <a href="#" class="admin-sidebar__link">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            Orders
+          </a>
+          <a href="#" class="admin-sidebar__link">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            Customers
+          </a>
+        </div>
+        <div class="admin-sidebar__section">
+          <div class="admin-sidebar__section-title">Inventory & Tax</div>
+          <a href="gold-inventory.html" class="admin-sidebar__link active">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+            Gold Inventory
+          </a>
+          <a href="gst-settings.html" class="admin-sidebar__link">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+            GST Settings
+          </a>
+          <a href="#" class="admin-sidebar__link">
+            <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            Reports
+          </a>
+        </div>
+      </nav>
+      <div class="admin-sidebar__footer">
+        <div class="admin-sidebar__user">
+          <div class="admin-sidebar__avatar">RS</div>
+          <div class="admin-sidebar__user-info">
+            <div class="admin-sidebar__user-name">Rahul Sharma</div>
+            <div class="admin-sidebar__user-role">Super Admin</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile Toggle -->
+    <button class="admin-mobile-toggle" id="admin-sidebar-toggle">
+      <svg viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <div class="admin-overlay"></div>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+      <div class="admin-header">
+        <div class="admin-header__left">
+          <h1 class="admin-header__title">Gold Inventory</h1>
+          <p class="admin-header__subtitle">Track your gold purchases, monitor market value, and manage listings.</p>
+        </div>
+        <div class="admin-header__actions">
+          <div style="display: flex; align-items: center; gap: var(--space-md);">
+            <label style="font-size: var(--text-sm); font-weight: 500; white-space: nowrap;">Live 24K Rate (₹/g):</label>
+            <input type="number" class="form-input" id="live-gold-rate" value="6250" style="width: 120px; padding: var(--space-sm) var(--space-md);">
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary Cards -->
+      <div class="summary-cards">
+        <div class="summary-card">
+          <div class="summary-card__label">Total Gold Weight</div>
+          <div class="summary-card__value" id="total-gold-weight">0g</div>
+          <div class="summary-card__sub">Across all purchases</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-card__label">Total Purchase Value</div>
+          <div class="summary-card__value" id="total-purchase-value">₹0</div>
+          <div class="summary-card__sub">Historical cost basis</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-card__label">Current Market Value</div>
+          <div class="summary-card__value" id="total-market-value">₹0</div>
+          <div class="summary-card__sub">Based on live rate</div>
+        </div>
+        <div class="summary-card" id="pnl-card">
+          <div class="summary-card__label">Unrealized P&L</div>
+          <div class="summary-card__value" id="total-pnl">₹0</div>
+          <div class="summary-card__sub">Market value − purchase cost</div>
+        </div>
+      </div>
+
+      <!-- Add Gold Form -->
+      <div class="admin-card">
+        <h3 class="admin-card__title">Add Previously Purchased Gold</h3>
+        <form id="add-gold-form">
+          <div class="admin-form-grid">
+            <div class="form-group">
+              <label class="form-label" for="gold-date">Date of Purchase *</label>
+              <input type="date" class="form-input" id="gold-date" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="gold-weight">Weight (grams) *</label>
+              <input type="number" class="form-input" id="gold-weight" placeholder="e.g. 100" step="0.01" min="0.01" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="gold-purity">Purity (%) *</label>
+              <select class="form-select" id="gold-purity" required>
+                <option value="99.9">99.9% (24K)</option>
+                <option value="91.6">91.6% (22K)</option>
+                <option value="75">75% (18K)</option>
+                <option value="58.3">58.3% (14K)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="gold-price">Purchase Price (₹/gram) *</label>
+              <input type="number" class="form-input" id="gold-price" placeholder="e.g. 5800" step="1" min="1" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="gold-invoice">Invoice Number</label>
+              <input type="text" class="form-input" id="gold-invoice" placeholder="e.g. INV-2026-001">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="gold-supplier">Supplier Name</label>
+              <input type="text" class="form-input" id="gold-supplier" placeholder="e.g. Mumbai Gold Refinery">
+            </div>
+          </div>
+          <div style="margin-top: var(--space-lg);">
+            <button type="submit" class="btn btn-gold">Add to Inventory</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Inventory Table -->
+      <div class="admin-table-wrap">
+        <div class="admin-table-header">
+          <h2 class="admin-table-header__title">Inventory Records</h2>
+          <div class="admin-table-header__actions">
+            <select class="form-select" id="inventory-filter" style="width: auto; padding: var(--space-sm) var(--space-2xl) var(--space-sm) var(--space-md); font-size: var(--text-xs);">
+              <option value="all">All Status</option>
+              <option value="available">Available</option>
+              <option value="listed">Listed</option>
+              <option value="sold">Sold</option>
+            </select>
+          </div>
+        </div>
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th data-sort="purchaseDate">Date <span class="sort-icon">↕</span></th>
+              <th data-sort="weight">Weight <span class="sort-icon">↕</span></th>
+              <th data-sort="purity">Purity <span class="sort-icon">↕</span></th>
+              <th data-sort="purchasePrice">Purchase Price <span class="sort-icon">↕</span></th>
+              <th>Current Value</th>
+              <th>Invoice</th>
+              <th data-sort="status">Status <span class="sort-icon">↕</span></th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="inventory-tbody">
+            <!-- Populated by admin.js -->
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/admin.js"></script>
+</body>
+</html>
