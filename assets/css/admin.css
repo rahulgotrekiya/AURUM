@@ -748,6 +748,25 @@
 
   .admin-table-wrap {
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    position: relative;
+  }
+
+  /* Scroll hint shadow on right edge */
+  .admin-table-wrap::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 30px;
+    height: 100%;
+    pointer-events: none;
+    background: linear-gradient(to left, rgba(0,0,0,0.06), transparent);
+  }
+
+  .admin-mobile-toggle {
+    width: 48px;
+    height: 48px;
   }
 }
 
