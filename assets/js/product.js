@@ -162,9 +162,33 @@
     }
   }
 
+  // ---- Gallery Swipe Gestures ----
+  function initGallerySwipe() {
+    const galleryMain = document.querySelector('.gallery__main');
+    if (!galleryMain || !currentProduct) return;
+
+    detectSwipe(galleryMain, (swipe) => {
+      const total = currentProduct.images.length;
+      if (swipe.direction === 'left') {
+        selectedImageIndex = (selectedImageIndex + 1) % total;
+      } else if (swipe.direction === 'right') {
+        selectedImageIndex = (selectedImageIndex - 1 + total) % total;
+      } else {
+        return;
+      }
+
+      const mainImg = document.getElementById('gallery-main-img');
+      const thumbs = document.querySelectorAll('.gallery__thumb');
+      if (mainImg) mainImg.src = currentProduct.images[selectedImageIndex];
+      thumbs.forEach(t => t.classList.remove('active'));
+      if (thumbs[selectedImageIndex]) thumbs[selectedImageIndex].classList.add('active');
+    }, { threshold: 40 });
+  }
+
   // ---- Init ----
   document.addEventListener('DOMContentLoaded', () => {
     loadProduct();
     initAddToCart();
+    initGallerySwipe();
   });
 })();
