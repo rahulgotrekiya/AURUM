@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AURUM Admin — Configure GST registration, tax rates, and invoice settings.">
+  <title>GST Settings — AURUM Admin</title>
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar__header">
+        <div class="admin-sidebar__brand">AURUM</div>
+        <div class="admin-sidebar__tag">Admin Panel</div>
+      </div>
+      <nav class="admin-sidebar__nav">
+        <div class="admin-sidebar__section">
+          <div class="admin-sidebar__section-title">Main</div>
+          <a href="index.html" class="admin-sidebar__link">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+            Dashboard
+          </a>
+          <a href="#" class="admin-sidebar__link">
+            <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+            Products
+          </a>
+          <a href="#" class="admin-sidebar__link">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            Orders
+          </a>
+          <a href="#" class="admin-sidebar__link">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            Customers
+          </a>
+        </div>
+        <div class="admin-sidebar__section">
+          <div class="admin-sidebar__section-title">Inventory & Tax</div>
+          <a href="gold-inventory.html" class="admin-sidebar__link">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+            Gold Inventory
+          </a>
+          <a href="gst-settings.html" class="admin-sidebar__link active">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+            GST Settings
+          </a>
+          <a href="#" class="admin-sidebar__link">
+            <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            Reports
+          </a>
+        </div>
+      </nav>
+      <div class="admin-sidebar__footer">
+        <div class="admin-sidebar__user">
+          <div class="admin-sidebar__avatar">RS</div>
+          <div class="admin-sidebar__user-info">
+            <div class="admin-sidebar__user-name">Rahul Gotrekiya</div>
+            <div class="admin-sidebar__user-role">Super Admin</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile Toggle -->
+    <button class="admin-mobile-toggle" id="admin-sidebar-toggle">
+      <svg viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <div class="admin-overlay"></div>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+      <div class="admin-header">
+        <div class="admin-header__left">
+          <h1 class="admin-header__title">GST Settings</h1>
+          <p class="admin-header__subtitle">Configure your GST registration, tax rates, and invoice settings.</p>
+        </div>
+      </div>
+
+      <!-- GST Registration -->
+      <div class="admin-card">
+        <h3 class="admin-card__title">GST Registration Details</h3>
+        <form id="gst-settings-form">
+          <div class="admin-form-grid">
+            <div class="form-group">
+              <label class="form-label" for="admin-business-name">Business Name *</label>
+              <input type="text" class="form-input" id="admin-business-name" placeholder="AURUM Fine Jewelry Pvt. Ltd." value="AURUM Fine Jewelry Pvt. Ltd.">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="admin-gstin">GSTIN Number *</label>
+              <input type="text" class="form-input" id="admin-gstin" placeholder="27AAPFU0939F1ZV" maxlength="15" value="27AAPCA1234B1ZA">
+              <div id="gstin-status" style="font-size: var(--text-xs); margin-top: 4px;"></div>
+            </div>
+            <div class="form-group form-group--full">
+              <label class="form-label" for="admin-business-address">Business Address *</label>
+              <input type="text" class="form-input" id="admin-business-address" placeholder="123, Jeweler's Lane, Zaveri Bazaar" value="42, Gold Tower, Zaveri Bazaar, Kalbadevi Road">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="admin-state">State *</label>
+              <select class="form-select" id="admin-state">
+                <option value="MH" selected>Maharashtra</option>
+                <option value="DL">Delhi</option>
+                <option value="GJ">Gujarat</option>
+                <option value="KA">Karnataka</option>
+                <option value="TN">Tamil Nadu</option>
+                <option value="RJ">Rajasthan</option>
+                <option value="WB">West Bengal</option>
+                <option value="UP">Uttar Pradesh</option>
+                <option value="KL">Kerala</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="admin-pan">PAN Number *</label>
+              <input type="text" class="form-input" id="admin-pan" placeholder="AAPCA1234B" value="AAPCA1234B" maxlength="10">
+            </div>
+          </div>
+          <div style="margin-top: var(--space-lg);">
+            <button type="submit" class="btn btn-gold">Save Registration Details</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- GST Rate Configuration -->
+      <div class="admin-card">
+        <h3 class="admin-card__title">GST Rate Configuration</h3>
+        <form id="gst-rate-form">
+          <div class="admin-table-wrap" style="box-shadow: none; margin-bottom: var(--space-lg);">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Product Category</th>
+                  <th>CGST %</th>
+                  <th>SGST %</th>
+                  <th>IGST %</th>
+                  <th>Effective Rate</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="font-weight: 500;">Gold Jewelry (Value)</td>
+                  <td><input type="number" class="form-input" value="1.5" step="0.1" min="0" style="width: 80px; padding: var(--space-sm); text-align: center;"></td>
+                  <td><input type="number" class="form-input" value="1.5" step="0.1" min="0" style="width: 80px; padding: var(--space-sm); text-align: center;"></td>
+                  <td><input type="number" class="form-input" value="3" step="0.1" min="0" style="width: 80px; padding: var(--space-sm); text-align: center;"></td>
+                  <td><span style="font-weight: 600; color: var(--color-gold);">3%</span></td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 500;">Making Charges</td>
+                  <td><input type="number" class="form-input" value="2.5" step="0.1" min="0" style="width: 80px; padding: var(--space-sm); text-align: center;"></td>
+                  <td><input type="number" class="form-input" value="2.5" step="0.1" min="0" style="width: 80px; padding: var(--space-sm); text-align: center;"></td>
+                  <td><input type="number" class="form-input" value="5" step="0.1" min="0" style="width: 80px; padding: var(--space-sm); text-align: center;"></td>
+                  <td><span style="font-weight: 600; color: var(--color-gold);">5%</span></td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 500;">Diamond Jewelry</td>
+                  <td><input type="number" class="form-input" value="0.125" step="0.001" min="0" style="width: 80px; padding: var(--space-sm); text-align: center;"></td>
+                  <td><input type="number" class="form-input" value="0.125" step="0.001" min="0" style="width: 80px; padding: var(--space-sm); text-align: center;"></td>
+                  <td><input type="number" class="form-input" value="0.25" step="0.001" min="0" style="width: 80px; padding: var(--space-sm); text-align: center;"></td>
+                  <td><span style="font-weight: 600; color: var(--color-gold);">0.25%</span></td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 500;">Silver Jewelry</td>
+                  <td><input type="number" class="form-input" value="1.5" step="0.1" min="0" style="width: 80px; padding: var(--space-sm); text-align: center;"></td>
+                  <td><input type="number" class="form-input" value="1.5" step="0.1" min="0" style="width: 80px; padding: var(--space-sm); text-align: center;"></td>
+                  <td><input type="number" class="form-input" value="3" step="0.1" min="0" style="width: 80px; padding: var(--space-sm); text-align: center;"></td>
+                  <td><span style="font-weight: 600; color: var(--color-gold);">3%</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <button type="submit" class="btn btn-gold">Save GST Rates</button>
+        </form>
+      </div>
+
+      <!-- Display Settings -->
+      <div class="admin-card">
+        <h3 class="admin-card__title">Customer Display Settings</h3>
+        <div style="display: flex; flex-direction: column; gap: var(--space-xl);">
+          <label class="toggle">
+            <input type="checkbox" checked>
+            <span class="toggle__switch"></span>
+            <div>
+              <div class="toggle__label">Show GST Breakdown to Customers</div>
+              <div class="toggle__desc">Display CGST and SGST separately on product pages and invoices</div>
+            </div>
+          </label>
+          <label class="toggle">
+            <input type="checkbox" checked>
+            <span class="toggle__switch"></span>
+            <div>
+              <div class="toggle__label">Show GST-Inclusive Prices</div>
+              <div class="toggle__desc">All displayed prices include applicable GST</div>
+            </div>
+          </label>
+          <label class="toggle">
+            <input type="checkbox">
+            <span class="toggle__switch"></span>
+            <div>
+              <div class="toggle__label">Enable B2B Pricing</div>
+              <div class="toggle__desc">Allow customers to enter GSTIN for B2B invoicing with input tax credit</div>
+            </div>
+          </label>
+          <label class="toggle">
+            <input type="checkbox" checked>
+            <span class="toggle__switch"></span>
+            <div>
+              <div class="toggle__label">Auto-calculate Making Charges GST</div>
+              <div class="toggle__desc">Automatically apply 5% GST on making charges</div>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <!-- Tax Invoice Settings -->
+      <div class="admin-card">
+        <h3 class="admin-card__title">Tax Invoice Settings</h3>
+        <form id="invoice-settings-form">
+          <div class="admin-form-grid">
+            <div class="form-group">
+              <label class="form-label" for="invoice-prefix">Invoice Prefix</label>
+              <input type="text" class="form-input" id="invoice-prefix" placeholder="AUR" value="AUR">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="invoice-start">Starting Invoice Number</label>
+              <input type="number" class="form-input" id="invoice-start" placeholder="1001" value="28001">
+            </div>
+            <div class="form-group form-group--full">
+              <label class="form-label">Digital Signature</label>
+              <div class="file-upload" onclick="document.getElementById('sig-upload').click()">
+                <div class="file-upload__icon">📄</div>
+                <div class="file-upload__text">
+                  <strong>Click to upload</strong> or drag and drop<br>
+                  <span style="font-size: var(--text-xs);">PNG, JPG or PDF up to 2MB</span>
+                </div>
+                <input type="file" id="sig-upload" accept=".png,.jpg,.jpeg,.pdf" style="display:none;">
+              </div>
+            </div>
+          </div>
+          <div style="margin-top: var(--space-lg);">
+            <button type="submit" class="btn btn-gold">Save Invoice Settings</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Preview -->
+      <div class="admin-card">
+        <h3 class="admin-card__title">Invoice Format Preview</h3>
+        <div style="background: var(--color-bg-warm); padding: var(--space-2xl); border-radius: var(--radius-md); font-size: var(--text-sm);">
+          <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: var(--space-xl);">
+            <div>
+              <div style="font-family: var(--font-heading); font-size: var(--text-2xl); letter-spacing: 0.2em; font-weight: 300;">AURUM</div>
+              <div style="color: var(--color-text-muted); font-size: var(--text-xs); margin-top: 4px;">GSTIN: 27AAPCA1234B1ZA</div>
+            </div>
+            <div style="text-align: right;">
+              <div style="font-weight: 600; font-size: var(--text-md);">TAX INVOICE</div>
+              <div style="color: var(--color-text-muted); margin-top: 4px;">AUR-28001</div>
+              <div style="color: var(--color-text-muted);">Date: 28 Feb 2026</div>
+            </div>
+          </div>
+          <div style="border-top: 1px solid var(--color-border); padding-top: var(--space-lg); margin-top: var(--space-lg);">
+            <table style="width: 100%; font-size: var(--text-sm);">
+              <thead>
+                <tr style="border-bottom: 1px solid var(--color-border);">
+                  <th style="text-align:left; padding: var(--space-sm) 0; font-size: var(--text-xs); text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-text-muted);">Item</th>
+                  <th style="text-align:right; padding: var(--space-sm) 0; font-size: var(--text-xs); text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-text-muted);">HSN</th>
+                  <th style="text-align:right; padding: var(--space-sm) 0; font-size: var(--text-xs); text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-text-muted);">Value</th>
+                  <th style="text-align:right; padding: var(--space-sm) 0; font-size: var(--text-xs); text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-text-muted);">CGST</th>
+                  <th style="text-align:right; padding: var(--space-sm) 0; font-size: var(--text-xs); text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-text-muted);">SGST</th>
+                  <th style="text-align:right; padding: var(--space-sm) 0; font-size: var(--text-xs); text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-text-muted);">Total</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="padding: var(--space-sm) 0;">Aria Solitaire Ring (18K, 4.2g)</td>
+                  <td style="text-align:right; padding: var(--space-sm) 0;">7113</td>
+                  <td style="text-align:right; padding: var(--space-sm) 0;">₹42,500</td>
+                  <td style="text-align:right; padding: var(--space-sm) 0;">₹638</td>
+                  <td style="text-align:right; padding: var(--space-sm) 0;">₹638</td>
+                  <td style="text-align:right; padding: var(--space-sm) 0;">₹43,776</td>
+                </tr>
+                <tr>
+                  <td style="padding: var(--space-sm) 0;">Making Charges</td>
+                  <td style="text-align:right; padding: var(--space-sm) 0;">9988</td>
+                  <td style="text-align:right; padding: var(--space-sm) 0;">₹3,200</td>
+                  <td style="text-align:right; padding: var(--space-sm) 0;">₹80</td>
+                  <td style="text-align:right; padding: var(--space-sm) 0;">₹80</td>
+                  <td style="text-align:right; padding: var(--space-sm) 0;">₹3,360</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr style="border-top: 2px solid var(--color-text); font-weight: 600;">
+                  <td colspan="5" style="padding: var(--space-md) 0; text-align: right;">Grand Total:</td>
+                  <td style="padding: var(--space-md) 0; text-align: right; color: var(--color-gold); font-size: var(--text-md);">₹47,136</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/admin.js"></script>
+</body>
+</html>
