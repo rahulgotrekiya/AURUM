@@ -178,7 +178,10 @@
     if (clearFiltersBtn) {
       clearFiltersBtn.addEventListener('click', () => {
         document.querySelectorAll('input[data-filter]').forEach(el => el.checked = false);
-        document.querySelectorAll('.price-range__input, .weight-range__input').forEach(el => el.value = '');
+        ['price-min', 'price-max', 'weight-min', 'weight-max'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.value = '';
+        });
         activeFilters = {
           categories: [],
           metals: [],

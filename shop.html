@@ -94,7 +94,7 @@
   </div>
 
   <!-- Filter overlay (mobile) -->
-  <div class="mobile-drawer__overlay" id="filter-overlay"></div>
+  <div class="mobile-drawer__overlay" id="filter-overlay" style="z-index: 399;"></div>
 
   <!-- Shop Hero -->
   <div class="shop-hero">
@@ -111,7 +111,7 @@
         <button class="filter-sidebar__clear" id="clear-filters">Clear All</button>
       </div>
 
-      <button class="btn btn-sm btn-secondary" id="filter-close" style="display:none; width:100%; margin-bottom:1rem;">Close Filters</button>
+      <button class="btn btn-sm btn-secondary" id="filter-close" style="width:100%; margin-bottom:1rem;">Apply Filters</button>
 
       <!-- Category -->
       <div class="filter-group">
@@ -293,12 +293,7 @@
 
   <script src="assets/js/main.js"></script>
   <script src="assets/js/shop.js"></script>
-  <script>
-    // Show mobile filter close button when on mobile
-    if (window.innerWidth <= 1024) {
-      const closeBtn = document.getElementById('filter-close');
-      if (closeBtn) closeBtn.style.display = 'block';
-    }
-  </script>
+
+
 </body>
 </html>
